@@ -1,76 +1,110 @@
 # Hindi News Classification
 
-**End-to-end Indic-language NLP experimentation | Sparse ML vs. a NumPy neural network**
+**An end-to-end Hindi NLP system comparing sparse machine learning with a neural network built from scratch in NumPy.**
 
-A reproducible research-style Hindi news classification system built around a controlled comparison of traditional machine learning and a fully connected deep neural network implemented from first principles. The project includes a local Streamlit inference interface, Unicode-aware preprocessing, leakage-aware evaluation, and tested optimization algorithms.
+A research-oriented classification pipeline for 11 Hindi news categories, covering dataset auditing, Unicode-aware preprocessing, feature engineering, controlled model selection, optimization experiments, held-out evaluation, and a local Streamlit inference application.
+
+[Experimental results](benchmarks/README.md) · [Benchmark notebook](notebooks/00_benchmark_overview.ipynb) · [Neural network source](src/dnn.py) · [Optimization algorithms](src/optimizer_algorithms.py) · [Reproduction guide](docs/reproduction.md)
 
 ## Results at a glance
 
-| Validation-selected primary model | Test accuracy | Test Macro-F1 |
+| Retained articles | News categories | Frozen candidate evaluations | Held-out test articles |
+|:---:|:---:|:---:|:---:|
+| 33,209 | 11 | 25 | 4,982 |
+
+| Validation-selected model | Test accuracy | Test Macro-F1 |
 |---|---:|---:|
-| Linear SVM | 92.41% | **92.53%** |
-| Scratch DNN | 90.83% | 90.84% |
+| Word TF-IDF + Linear SVM | **92.41%** | **92.53%** |
+| Scratch NumPy DNN | 90.83% | 90.84% |
 
-33,209 retained articles · 11 categories · 25 frozen candidate evaluations · 4,982 independent test articles.
+![Held-out test Macro-F1 comparison for Linear SVM and the scratch DNN](benchmarks/test_macro_f1.png)
 
-**Key finding:** sparse TF-IDF + Linear SVM outperformed the tuned dense DNN on Macro-F1 in this experiment. This illustrates the importance of strong baselines and representation choice rather than assuming a deeper model is better.
+**Key finding:** the sparse Linear SVM achieved approximately 1.70 percentage points higher test Macro-F1 than the tuned dense DNN. On this representation and split, additional neural-network complexity did not outperform the strong classical baseline. Macro-F1 gives equal weight to each news category, including minority classes.
 
-![Independent test Macro-F1 comparison](benchmarks/test_macro_f1.png)
+Explore the [complete model comparison](benchmarks/model_comparison.csv), [benchmark analysis](benchmarks/README.md), and [recorded experiment configuration](benchmarks/summary.json).
 
-[Full benchmark](benchmarks/README.md) | [Results notebook](notebooks/00_benchmark_overview.ipynb) | [Scratch network](src/dnn.py) | [Optimizers](src/optimizer_algorithms.py)
+## Engineering and research highlights
 
-## Pipeline
+| Area | Implementation |
+|---|---|
+| Data quality | Unicode NFC normalization, Devanagari-aware tokenization, exact and word-trigram duplicate detection, and source-label verification |
+| Feature engineering | Train-only BoW and word/character TF-IDF, chi-square feature selection, Truncated SVD |
+| Classical ML | Six classifiers, fold-local feature fitting, cross-validation and hyperparameter selection |
+| Deep learning | NumPy forward/backward propagation, numerically stable softmax, cross-entropy, and numerical gradient checks |
+| Optimization | Controlled comparison of six optimizer variants; L1, L2, inverted dropout, and early stopping experiments |
+| Evaluation | Validation-based selection, frozen held-out evaluation, per-class metrics and error analysis |
+| Application | Local Streamlit inference UI using the fitted pipeline, with artifact-integrity checks |
+
+## System architecture
 
 ```mermaid
-flowchart LR
-    A[Hindi news corpus] --> B[Validation and deduplication]
-    B --> C[Train / validation / test]
-    C --> D[Word and character features]
-    D --> E[Sparse ML]
-    D --> F[SVD + NumPy DNN]
-    E --> G[Validation selection]
-    F --> G
-    G --> H[Frozen test evaluation]
-    H --> I[Local Streamlit inference]
+flowchart TD
+    A[Hindi news corpus] --> B[Validation and annotation audit]
+    B --> C[Normalization and duplicate review]
+    C --> D[Train / validation / test partitions]
+    D --> E[Train-only text features]
+    E --> F[Sparse ML classifiers]
+    E --> G[Truncated SVD]
+    G --> H[Scratch NumPy DNN]
+    F --> I[Validation-based model selection]
+    H --> I
+    I --> J[Frozen held-out test evaluation]
+    I --> K[Local inference application]
+    J --> L[Aggregate benchmark and error analysis]
 ```
 
-- Unicode NFC normalization and Devanagari-aware tokenization; exact and word-trigram duplicate detection.
-- Train-only BoW, word/character TF-IDF, chi-square feature selection and Truncated SVD.
-- Six traditional classifiers with fold-local feature fitting and cross-validation.
-- Scratch forward/backward propagation, stable softmax, cross-entropy and numerical gradient checks.
-- Controlled comparison of six optimizer variants and L1, L2, inverted dropout and early stopping.
-- Observed misclassification patterns, class-balanced source-label verification and limitations.
+### Neural network from first principles
 
-## Repository map
+The selected DNN configuration uses 256 SVD features, a 64-unit sigmoid hidden layer and an 11-class softmax output. The model was selected using validation Macro-F1 after controlled architecture, optimizer and regularization experiments.
 
-| Path | Purpose |
+| Selected configuration | Value |
 |---|---|
-| `src/` | Core preprocessing, features, models, optimization and inference |
-| `notebooks/` | Visible implementation code and safe aggregate benchmark |
-| `tests/` | Synthetic-fixture automated tests |
-| `benchmarks/` | Releasable aggregate experimental results |
-| `docs/reproduction.md` | Data access, experiment order and local deployment |
-| `run_phase2.py` … `run_phase10.py` | Original staged experiment entrypoints |
+| Trainable parameters | 17,163 |
+| Optimizer | Adam |
+| Learning rate | 0.0001 |
+| Batch size | 16 |
+| L2 regularization | 0.0001 |
+| Best epoch | 94 |
+| Validation Macro-F1 | 91.62% |
 
-## Quick start (no dataset required for focused tests)
+See the [scratch network](src/dnn.py) and [optimization algorithms](src/optimizer_algorithms.py) for the actual implementation.
 
-Python 3.10+; use an isolated environment. Exact recorded scientific versions are documented in [benchmark metadata](benchmarks/summary.json); the dependency ranges are portable rather than an exact environment lock.
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| `src/` | Preprocessing, features, classifiers, DNN, optimization, evaluation and inference |
+| `notebooks/` | Implementation notebooks and public aggregate benchmark notebook |
+| `tests/` | Automated tests, including synthetic-fixture tests |
+| `benchmarks/` | Shareable aggregate metrics, comparison chart and experiment metadata |
+| `docs/reproduction.md` | Data access, experimental execution order and local deployment |
+| `run_phase2.py` … `run_phase10.py` | Staged experiment entrypoints |
+
+## Quick start — dataset-free verification
+
+The focused tests below run on synthetic fixtures without the original news corpus. Use Python 3.10+ in an isolated environment. The recorded scientific library versions are listed in [benchmark metadata](benchmarks/summary.json); the requirements file contains portable dependency ranges rather than an exact lockfile.
 
 ```powershell
+git clone https://github.com/IshwinderKaur8/Hindi-News-Classification.git
+cd Hindi-News-Classification
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -c "import sys, unittest; sys.path.insert(0, 'tests'); suite = unittest.defaultTestLoader.loadTestsFromNames(['test_phase6.ScratchTests', 'test_phase7.OptimizerTests', 'test_phase8.RegularizationTests']); sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())"
 ```
 
-To train the corpus-dependent pipeline and start the app, see [reproduction notes](docs/reproduction.md). This repository intentionally does not distribute the corpus or trained artifacts, so launching the classifier directly from a fresh clone is not supported until the required local artifacts are generated.
+### Local inference and full experiments
 
-## Data and responsible evaluation
+This public repository intentionally excludes the original corpus and fitted artifacts. The classifier is therefore **not ready to launch from a fresh public clone**. After authorized data access, training and deployment preflight, the existing local interface can be launched with `python run_phase10.py`. Follow the [reproduction guide](docs/reproduction.md) for the complete workflow.
 
-Source: [L3Cube-IndicNews Hindi LDC](https://github.com/l3cube-pune/indic-nlp) ([paper](https://aclanthology.org/2023.icon-1.37/)). The original project used a new stratified split, not the published benchmark partitions. Course-use permission does not imply permission for public redistribution. Raw and processed articles, manual annotation records, fitted models, feature matrices, and original article-level error outputs are deliberately withheld. The public notebooks have cleared outputs to avoid exposing corpus data; the aggregate benchmark is provided separately.
+## Dataset, reproducibility and limitations
 
-The manual audit was a single-reviewer verification of existing source categories, not independent relabeling. No inter-annotator agreement is claimed. Results are conditional on the recorded split and model configuration; publisher/time-disjoint generalization is not established.
+- **Source:** [L3Cube-IndicNews Hindi LDC](https://github.com/l3cube-pune/indic-nlp) ([research paper](https://aclanthology.org/2023.icon-1.37/)). The experiment used a new stratified split rather than the published benchmark partitions.
+- **Evaluation discipline:** preprocessing and learned features are fitted on training data (or the training fold in cross-validation). Final model selection is based on validation results; the table reports the recorded held-out test results.
+- **Annotation:** a single-reviewer manual verification of 330 source-labeled articles was performed. No independent second annotator or inter-annotator agreement is claimed.
+- **Limitations:** the results are specific to the recorded split and configuration. Publisher-disjoint or time-disjoint generalization has not been established.
+- **Public release:** raw and processed articles, manual annotation records, fitted models, feature matrices, and article-level error outputs are not redistributed here. Public notebooks have cleared outputs to avoid exposing corpus data; aggregate results are supplied separately. Academic-use permission does not establish public redistribution rights.
 
 ## Acknowledgments
 
-L3Cube-Pune for the IndicNews research dataset. The original experiment was developed as an academic project. Third-party dependencies and included fonts retain their own licenses; no dataset or model redistribution license is granted by this repository.
+L3Cube-Pune for the IndicNews research dataset. This work originated as an academic data science project. Third-party dependencies and included fonts retain their respective licenses. No dataset or fitted-artifact redistribution license is granted by this repository.
