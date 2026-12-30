@@ -1,0 +1,35 @@
+# Private corpus, provenance records and local review
+/dataset/
+/data/
+/indic-nlp/
+/features/
+/models/
+/results/
+/preview/
+/phase10_ui_backup/
+/private/
+/.env
+.env.*
+!.env.example
+# Serialized fitted artifacts and packages
+*.joblib
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.parquet
+*.zip
+*.pdf
+# Local outputs and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

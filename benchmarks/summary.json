@@ -1,0 +1,55 @@
+{
+  "scope": "Aggregate metrics from the recorded experiment; no article content, identifiers, fitted artifacts or raw predictions.",
+  "classes": 11,
+  "rows": {
+    "train": 23245,
+    "val": 4982,
+    "test": 4982
+  },
+  "retained_total": 33209,
+  "models_evaluated": 25,
+  "selected_models": [
+    {
+      "name": "Linear SVM",
+      "family": "traditional_ml",
+      "validation_macro_f1": 0.9303677819453249,
+      "test_accuracy": 0.9241268566840626,
+      "test_macro_precision": 0.9256096133459352,
+      "test_macro_recall": 0.9254656496544751,
+      "test_macro_f1": 0.9253340812347223,
+      "test_weighted_f1": 0.923810821166988,
+      "test_roc_auc_ovr_macro": 0.9937279561156548,
+      "training_model_seconds": 4.782720499904826,
+      "test_estimated_pipeline_predict_ms_per_article": 0.769608932198072
+    },
+    {
+      "name": "DNN · l2 1e-4",
+      "family": "scratch_dnn",
+      "validation_macro_f1": 0.9161522661583114,
+      "test_accuracy": 0.9082697711762344,
+      "test_macro_precision": 0.9078571112849496,
+      "test_macro_recall": 0.909357363625756,
+      "test_macro_f1": 0.908374597976474,
+      "test_weighted_f1": 0.9078090026190894,
+      "test_roc_auc_ovr_macro": 0.9944117779128302,
+      "training_model_seconds": 94.43505310104229,
+      "test_estimated_pipeline_predict_ms_per_article": 0.8012249297303506
+    }
+  ],
+  "dnn_architecture": [
+    64
+  ],
+  "dnn_parameters": 17163,
+  "dnn_activation": "sigmoid",
+  "dnn_regularization": 0.0001,
+  "recorded_environment": {
+    "python": "3.13.9",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "threadpoolctl": "3.5.0",
+      "matplotlib": "3.11.2"
+    }
+  }
+}
