@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore all 25 frozen Hindi news classification candidates, compare model metrics, inspect configurations, and download the recorded aggregate benchmark.">
+  <title>Model Benchmark — Hindi News Classification</title>
+  <link rel="stylesheet" href="site-assets/site.css">
+  <link rel="stylesheet" href="site-assets/benchmark.css">
+  <script defer src="site-assets/benchmark-data.js"></script>
+  <script defer src="site-assets/benchmark.js"></script>
+</head>
+<body class="benchmark-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell dashboard-nav">
+    <a class="brand" href="index.html" aria-label="Hindi News Classification home"><span class="brand-mark" lang="hi" aria-hidden="true">ह</span><span class="brand-name">Hindi News<span>Classification</span></span></a>
+    <nav class="bench-nav" aria-label="Benchmark navigation">
+      <a href="index.html">Project overview</a>
+      <a href="#explore" class="nav-current" aria-current="page">Benchmarks</a>
+      <a href="#compare">Compare</a>
+      <a href="#evidence">Evidence</a>
+    </nav>
+    <a class="source-link" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/tree/main/benchmarks">Source results <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main" class="shell dashboard">
+  <div class="dashboard-breadcrumb"><a href="index.html">Project overview</a><span aria-hidden="true">/</span><span>Model evaluation</span></div>
+  <section class="dashboard-header" aria-labelledby="title">
+    <div>
+      <p class="eyebrow"><span class="status-dot"></span> Frozen held-out evaluation</p>
+      <h1 id="title">Model benchmark</h1>
+      <p>Explore 25 recorded candidates across traditional classifiers, text representations, optimizers and regularization experiments.</p>
+    </div>
+    <button type="button" class="button primary" id="download-top">Download results (CSV) <span aria-hidden="true">↓</span></button>
+  </section>
+  <div class="snapshot-band" aria-label="Evaluation summary">
+    <div class="snapshot-stat"><span>Candidates evaluated</span><strong>25</strong><small>Four experiment groups</small></div>
+    <div class="snapshot-stat"><span>Held-out test articles</span><strong>4,982</strong><small>11 news categories</small></div>
+    <div class="snapshot-stat"><span>Selected Linear SVM · test F1</span><strong>92.53<span>%</span></strong><small>Validation-selected deployment</small></div>
+    <div class="snapshot-stat"><span>Selected DNN · test F1</span><strong>90.84<span>%</span></strong><small>Validation-selected scratch DNN</small></div>
+  </div>
+  <div class="evaluation-notice"><span class="notice-mark" aria-hidden="true">i</span><p><strong>Selection policy:</strong> Candidates and the deployment model were frozen before the test set was opened. Test results are descriptive, not a new model-selection exercise.</p></div>
+  <noscript><p class="evaluation-notice">JavaScript is required for the interactive dashboard. <a href="https://github.com/IshwinderKaur8/Hindi-News-Classification/blob/main/benchmarks/model_comparison.csv">View the original aggregate CSV</a>.</p></noscript>
+  <div id="dashboard-error" class="evaluation-notice error" role="alert" hidden>Benchmark data could not be loaded. Verify that benchmark-data.js was uploaded, or consult the source results.</div>
+  <section class="explore-panel" id="explore" aria-labelledby="explore-title">
+    <div class="panel-heading"><div><h2 id="explore-title">Candidate explorer</h2><p>Filter the experiment groups, choose a metric, and inspect individual trials.</p></div><button class="button secondary compact" id="reset-filters" type="button">Reset filters</button></div>
+    <div class="filters">
+      <div class="field search-field"><label for="model-search">Search candidates</label><input type="search" id="model-search" placeholder="Search by model or experiment…" autocomplete="off"></div>
+      <div class="field"><label for="group-filter">Experiment group</label><select id="group-filter">
+        <option value="all">All groups (25)</option><option value="traditional_ml">Traditional ML (6)</option><option value="representation">Representation (3)</option><option value="optimizer">Optimizer (6)</option><option value="regularization">Regularization (10)</option>
+      </select></div>
+      <div class="field"><label for="metric-filter">Metric</label><select id="metric-filter">
+        <option value="validation_macro_f1" selected>Validation Macro-F1</option>
+        <option value="validation_accuracy">Validation accuracy</option>
+        <option value="test_macro_f1">Test Macro-F1</option>
+        <option value="test_accuracy">Test accuracy</option>
+        <option value="test_macro_precision">Test macro precision</option>
+        <option value="test_macro_recall">Test macro recall</option>
+        <option value="test_weighted_f1">Test weighted F1</option>
+        <option value="test_roc_auc_ovr_macro">Test macro ROC-AUC</option>
+        <option value="test_estimated_pipeline_predict_ms_per_article">Estimated prediction time</option>
+        <option value="test_misclassified">Test errors</option>
+      </select></div>
+      <div class="field sort-field"><label for="sort-direction">Sort</label><select id="sort-direction"><option value="desc">High to low</option><option value="asc">Low to high</option></select></div>
+    </div>
+    <div class="explorer-status"><p id="filter-status" role="status" aria-live="polite">Showing 25 of 25 candidates</p><div class="group-legend" aria-label="Experiment groups"><span><i class="group-dot ml"></i>Traditional ML</span><span><i class="group-dot repr"></i>Representation</span><span><i class="group-dot optim"></i>Optimizer</span><span><i class="group-dot reg"></i>Regularization</span></div></div>
+    <div class="ranking">
+      <div class="chart-heading"><div><h3 id="ranking-title">Validation Macro-F1</h3><p id="ranking-context">Validation was the selection criterion.</p></div><div class="field chart-limit"><label for="chart-limit">Chart rows</label><select id="chart-limit"><option value="5">First 5</option><option value="10" selected>First 10</option><option value="25">All matching</option></select></div></div>
+      <div class="rank-chart" id="rank-chart" role="list" aria-label="Sorted recorded model performance"></div>
+      <div class="rank-axis" id="rank-axis" aria-hidden="true"></div>
+      <p class="chart-footnote" id="chart-footnote">Chart shows the first ten sorted candidates. The table includes every matching candidate.</p>
+    </div>
+    <div class="table-heading"><div><h3>Experiment comparison</h3><p>Click a candidate name to inspect its metrics and configuration.</p></div><button class="button secondary compact" id="download-filtered" type="button">Export filtered CSV <span aria-hidden="true">↓</span></button></div>
+    <div class="benchmark-table-scroll" role="region" aria-label="Scrollable model comparison table" tabindex="0">
+      <table class="benchmark-table" id="candidate-table">
+        <caption class="sr-only">Frozen model candidates with validation and test performance</caption>
+        <thead><tr>
+          <th scope="col" class="candidate-column">Candidate</th><th scope="col">Group</th>
+          <th scope="col"><button type="button" data-sort="validation_macro_f1">Val. F1 <span class="sort-arrow" aria-hidden="true"></span></button></th>
+          <th scope="col"><button type="button" data-sort="test_macro_f1">Test F1 <span class="sort-arrow" aria-hidden="true"></span></button></th>
+          <th scope="col"><button type="button" data-sort="test_accuracy">Accuracy <span class="sort-arrow" aria-hidden="true"></span></button></th>
+          <th scope="col"><button type="button" data-sort="test_roc_auc_ovr_macro">ROC-AUC <span class="sort-arrow" aria-hidden="true"></span></button></th>
+          <th scope="col"><button type="button" data-sort="test_estimated_pipeline_predict_ms_per_article">Est. ms/article <span class="sort-arrow" aria-hidden="true"></span></button></th>
+          <th scope="col"><button type="button" data-sort="test_misclassified">Errors <span class="sort-arrow" aria-hidden="true"></span></button></th>
+        </tr></thead>
+        <tbody id="candidate-rows"></tbody>
+      </table>
+    </div>
+    <p class="table-footnote">Estimated prediction time includes feature transformation and prediction, excluding normalization, file loading and explanation. It is a hardware-specific recorded estimate, not a standardized latency benchmark. ROC-AUC uses one-vs-rest class scores.</p>
+  </section>
+  <section class="dashboard-section" id="compare" aria-labelledby="compare-title">
+    <div class="panel-heading"><div><h2 id="compare-title">Head-to-head comparison</h2><p>Choose any two candidates to compare their recorded metrics. Default selections are the two validation-selected primary models.</p></div><button class="button secondary compact" id="reset-comparison" type="button">Primary models</button></div>
+    <div class="compare-panel">
+      <div class="compare-controls">
+        <div class="field"><label for="model-a"><span class="group-dot model-a-dot"></span> Model A</label><select id="model-a"></select><p class="compare-label" id="label-a"></p></div>
+        <div class="field"><label for="model-b"><span class="group-dot model-b-dot"></span> Model B</label><select id="model-b"></select><p class="compare-label" id="label-b"></p></div>
+      </div>
+      <p class="comparison-empty" role="status" id="same-model" hidden>Choose two different candidates for a meaningful comparison.</p>
+      <div class="comparison-scroll" role="region" aria-label="Head-to-head metrics" tabindex="0">
+        <table class="pair-table"><caption class="sr-only">Comparison of model A and model B</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Model A</th><th scope="col">Model B</th><th scope="col">B − A</th></tr></thead><tbody id="pair-rows"></tbody>
+        </table>
+      </div>
+      <p class="table-footnote" id="pair-note">Percentage metrics use percentage-point differences; ROC-AUC uses raw score units. Differences are descriptive, not significance estimates.</p>
+    </div>
+  </section>
+  <section class="dashboard-section" id="evidence" aria-labelledby="evidence-title">
+    <div class="panel-heading"><div><h2 id="evidence-title">Primary-pair evidence</h2><p>The frozen Linear SVM and selected scratch DNN were evaluated on the same 4,982 held-out test articles.</p></div></div>
+    <div class="evidence-grid">
+      <article class="evidence-panel">
+        <p class="eyebrow">Paired stratified bootstrap</p><h3>Test Macro-F1 difference</h3>
+        <div class="interval-stat"><strong>−1.70 <span>pp</span></strong><span>DNN minus SVM</span></div>
+        <div class="interval-graphic" aria-label="DNN minus SVM test F1 difference of negative 1.70 percentage points with a 95 percent interval of negative 2.39 to negative 1.00 percentage points">
+          <div class="interval-track"><span class="interval-zero"></span><span class="interval-range"></span><span class="interval-point"></span></div>
+          <div class="interval-ticks"><span>−3 pp</span><span>−2 pp</span><span>−1 pp</span><span>0</span></div>
+        </div>
+        <p class="interval-caption"><strong>95% interval:</strong> −2.39 to −1.00 percentage points</p>
+        <ul class="evidence-bullets"><li>1,000 paired stratified bootstrap resamples of fixed predictions.</li><li>Estimated difference favors SVM on this recorded split.</li><li>Does not capture training-seed variation or new-source uncertainty.</li></ul>
+      </article>
+      <article class="evidence-panel">
+        <p class="eyebrow">Paired correctness</p><h3>Where the predictions agree</h3>
+        <p class="subtext">Counts across the exact same test articles, not independent accuracy samples.</p>
+        <div class="correctness-band" id="correctness-band" aria-label="Paired correctness distribution"></div>
+        <dl class="correctness-legend" id="correctness-legend"></dl>
+        <p class="fine-note"><strong>Interpretation:</strong> different errors across the pair provide useful evidence for error analysis. No new test-driven ensemble or model selection is performed here.</p>
+      </article>
+    </div>
+    <div class="methodology-note">
+      <h3>How to read the benchmark</h3>
+      <div class="method-grid"><div><strong>Macro-F1</strong><p>Equal weighting of class-level F1 scores, including minority classes.</p></div><div><strong>Deployment choice</strong><p>Linear SVM was chosen using validation Macro-F1. Test rankings remain descriptive.</p></div><div><strong>Recorded metrics</strong><p>All numeric values are carried forward from Phase 9; the site does not rerun training or evaluate new articles.</p></div><div><strong>Timing</strong><p>Model fit/update time has differing measurement bases. Avoid direct cross-family training-time comparisons.</p></div></div>
+      <div class="benchmark-links"><a class="inline-link" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/blob/main/benchmarks/model_comparison.csv">Original aggregate CSV ↗</a><a class="inline-link" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/blob/main/benchmarks/summary.json">Experiment metadata ↗</a><a class="inline-link" href="index.html#methodology">Project methodology →</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand"><span class="brand-mark" lang="hi" aria-hidden="true">ह</span><div><strong>Hindi News Classification</strong><span>Model benchmark · recorded evaluation</span></div></div><span>Aggregate data only · No corpus or fitted models</span><a href="index.html">Return to project overview →</a></div></footer>
+<dialog class="candidate-dialog" id="candidate-dialog" aria-labelledby="candidate-title"><div class="dialog-header"><div><p id="candidate-group" class="eyebrow"></p><h2 id="candidate-title">Candidate details</h2></div><button class="dialog-close" type="button" aria-label="Close candidate details">×</button></div><div class="candidate-dialog-body"><div class="detail-metrics" id="detail-metrics"></div><dl id="detail-metadata" class="detail-metadata"></dl><h3>Recorded experimental configuration</h3><pre id="detail-config" class="detail-config"></pre></div><div class="dialog-actions"><button class="button secondary" id="use-model-a" type="button">Compare as model A</button><button class="button primary" id="use-model-b" type="button">Compare as model B</button></div></dialog>
+<div class="toast" id="benchmark-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

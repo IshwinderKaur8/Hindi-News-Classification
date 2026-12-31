@@ -4,6 +4,8 @@
 
 [**Interactive Project Showcase**](https://ishwinderkaur8.github.io/Hindi-News-Classification/)
 
+[**Interactive Benchmark Dashboard**](https://ishwinderkaur8.github.io/Hindi-News-Classification/benchmarks.html)
+
 **An end-to-end Hindi NLP system comparing sparse machine learning with a neural network built from scratch in NumPy.**
 
 A research-oriented classification pipeline for 11 Hindi news categories, covering dataset auditing, Unicode-aware preprocessing, feature engineering, controlled model selection, optimization experiments, held-out evaluation, and a local Streamlit inference application.
@@ -37,40 +39,40 @@ model comparison, prediction analysis and reproducible inference.
 Classify Hindi headlines and articles across 11 news categories
 using the validation-selected Linear SVM or scratch NumPy DNN.
 
-![Linear SVM Classification](docs\screenshots\05_linear_svm_example_classification.png)
+![Linear SVM Classification](docs/screenshots/05_linear_svm_example_classification.png)
 
 ### Experimental Evaluation
 
 Explore the recorded performance of 25 frozen model candidates,
 compare evaluation metrics and investigate per-category performance.
 
-![Model Evaluation](docs\screenshots\02_model_evaluation.png)
+![Model Evaluation](docs/screenshots/02_model_evaluation.png)
 
 ### Explainable Predictions
 
 Inspect the DNN's category-wise probability distribution and
 word-level perturbation explanations.
 
-![DNN Prediction Analysis](docs\screenshots\07_dnn_model_example_prediction_analysis.png)
+![DNN Prediction Analysis](docs/screenshots/07_dnn_model_example_prediction_analysis.png)
 
 <details>
 <summary><strong>View additional application screenshots</strong></summary>
 
 ### Application Overview
 
-![Application Overview](docs\screenshots\01_application_overview.png)
+![Application Overview](docs/screenshots/01_application_overview.png)
 
 ### Per-Category Evaluation
 
-![Confusion Matrix](docs\screenshots\03_per-category_evaluation.png)
+![Confusion Matrix](docs/screenshots/03_per-category_evaluation.png)
 
 ### DNN Model Classification
 
-![DNN Classification](docs\screenshots\06_dnn_model_example_classification.png)
+![DNN Classification](docs/screenshots/06_dnn_model_example_classification.png)
 
 ### Deployment and Reproducibility
 
-![Deployment Details](docs\screenshots\04_deployment_details.png)
+![Deployment Details](docs/screenshots/04_deployment_details.png)
 
 </details>
 
