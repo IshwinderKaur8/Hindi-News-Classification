@@ -1,0 +1,67 @@
+1
+00:00:05,070 --> 00:00:08,930
+Classify Hindi headlines and articles into 11 news topics.
+
+2
+00:00:09,070 --> 00:00:14,930
+Enter a Hindi education example; select the classifier.
+
+3
+00:00:15,070 --> 00:00:22,930
+Run the scratch DNN and Linear SVM side by side. Both predict Education.
+
+4
+00:00:23,070 --> 00:00:28,930
+Compare DNN softmax outputs with uncalibrated SVM decision margins.
+
+5
+00:00:29,070 --> 00:00:33,930
+Word-removal analysis shows which terms influence the prediction.
+
+6
+00:00:40,070 --> 00:00:46,930
+Held-out Macro-F1: Linear SVM 92.53% | Scratch DNN 90.84%.
+
+7
+00:00:47,070 --> 00:00:51,930
+Inspect precision, recall and F1 for every category.
+
+8
+00:00:52,070 --> 00:00:56,930
+Confusion matrices reveal which topics the models confuse.
+
+9
+00:00:57,070 --> 00:01:01,930
+Inspect the data partitions, frozen model integrity and inference pipeline.
+
+10
+00:01:02,070 --> 00:01:06,930
+The GitHub Pages portfolio presents recorded evidence and project documentation.
+
+11
+00:01:07,070 --> 00:01:12,930
+Explore a recorded sports prediction; the public site does not run private models.
+
+12
+00:01:13,070 --> 00:01:18,930
+Explore all 25 frozen candidates on the same 4,982 held-out test articles.
+
+13
+00:01:19,070 --> 00:01:27,930
+Filter experiments by group, rank by metrics and inspect comparative results.
+
+14
+00:01:28,070 --> 00:01:36,930
+Select candidates for head-to-head comparison of validation and test metrics.
+
+15
+00:01:37,070 --> 00:01:41,930
+Paired evidence quantifies the difference between the selected models.
+
+16
+00:01:42,070 --> 00:01:46,930
+Browse screenshots of the real application, including category-level evaluation.
+
+17
+00:01:47,070 --> 00:01:49,930
+The repository documents the workflow and automated dataset-free CI.

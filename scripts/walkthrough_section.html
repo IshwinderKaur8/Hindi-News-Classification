@@ -1,0 +1,62 @@
+  <!-- project-walkthrough:start -->
+  <section class="section shell" id="walkthrough" aria-labelledby="walkthrough-title">
+    <div class="section-head">
+      <div><p class="eyebrow">Project walkthrough</p><h2 id="walkthrough-title">See the system in action.</h2></div>
+      <p>A 1:56 demonstration of actual local inference, explainability, frozen evaluations and the interactive public benchmark explorer.</p>
+    </div>
+    <div class="walkthrough-layout">
+      <figure class="walkthrough-player">
+        <div class="figure-bar"><span>Engineering demonstration</span><span class="figure-status">Full HD · 1:56</span></div>
+        <video id="project-demo-video" controls playsinline preload="none" poster="media/project-demo-poster.png" width="1920" height="1080" aria-label="Hindi News Classification project demonstration" aria-describedby="walkthrough-note">
+          <source src="media/project-demo.mp4" type="video/mp4">
+          <p>Your browser does not support video playback. <a href="media/project-demo.mp4">Open the MP4 directly</a>.</p>
+        </video>
+        <figcaption class="walkthrough-caption">
+          <p id="walkthrough-note">Silent recording with embedded English captions. Actual software footage; fixed-frame presentation.</p>
+          <a href="media/project-demo.mp4" download="Hindi_News_Classification_Demo.mp4">Download MP4 ↗</a>
+        </figcaption>
+      </figure>
+      <nav class="walkthrough-chapters" aria-label="Video chapters">
+        <h3>Chapters</h3>
+        <ol>
+          <li><a href="media/project-demo.mp4#t=0" data-demo-time="0"><span class="walkthrough-time">0:00</span><span>Introduction</span></a></li>
+          <li><a href="media/project-demo.mp4#t=5" data-demo-time="5"><span class="walkthrough-time">0:05</span><span>Local classification</span></a></li>
+          <li><a href="media/project-demo.mp4#t=23" data-demo-time="23"><span class="walkthrough-time">0:23</span><span>Prediction explainability</span></a></li>
+          <li><a href="media/project-demo.mp4#t=34" data-demo-time="34"><span class="walkthrough-time">0:34</span><span>Model architecture</span></a></li>
+          <li><a href="media/project-demo.mp4#t=40" data-demo-time="40"><span class="walkthrough-time">0:40</span><span>Experimental evaluation</span></a></li>
+          <li><a href="media/project-demo.mp4#t=57" data-demo-time="57"><span class="walkthrough-time">0:57</span><span>Deployment and reproducibility</span></a></li>
+          <li><a href="media/project-demo.mp4#t=62" data-demo-time="62"><span class="walkthrough-time">1:02</span><span>Public showcase</span></a></li>
+          <li><a href="media/project-demo.mp4#t=73" data-demo-time="73"><span class="walkthrough-time">1:13</span><span>Interactive benchmarks</span></a></li>
+          <li><a href="media/project-demo.mp4#t=102" data-demo-time="102"><span class="walkthrough-time">1:42</span><span>Project documentation</span></a></li>
+          <li><a href="media/project-demo.mp4#t=110" data-demo-time="110"><span class="walkthrough-time">1:50</span><span>Results and project links</span></a></li>
+        </ol>
+      </nav>
+    </div>
+    <details class="walkthrough-transcript">
+      <summary>Read the demonstration transcript</summary>
+      <ol>
+        <li><strong>0:00</strong> — Hindi News Classification: 33,209 retained articles, 11 categories and 25 frozen model evaluations.</li>
+        <li><strong>0:05</strong> — Classify Hindi headlines and articles into 11 news topics.</li>
+        <li><strong>0:09</strong> — Enter a Hindi education example; select the classifier.</li>
+        <li><strong>0:15</strong> — Run the scratch DNN and Linear SVM side by side. Both predict Education.</li>
+        <li><strong>0:23</strong> — Compare DNN softmax outputs with uncalibrated SVM decision margins.</li>
+        <li><strong>0:29</strong> — Word-removal analysis shows which terms influence the prediction.</li>
+        <li><strong>0:34</strong> — Training-only word TF-IDF uses 30,000 sparse features. Linear SVM predicts 11 classes; the scratch NumPy DNN uses 256 SVD inputs, 64 sigmoid units and 11 softmax outputs. Adam and L2 regularization; split sizes 23,245 train, 4,982 validation, 4,982 test.</li>
+        <li><strong>0:40</strong> — Held-out Macro-F1: Linear SVM 92.53% | Scratch DNN 90.84%.</li>
+        <li><strong>0:47</strong> — Inspect precision, recall and F1 for every category.</li>
+        <li><strong>0:52</strong> — Confusion matrices reveal which topics the models confuse.</li>
+        <li><strong>0:57</strong> — Inspect the data partitions, frozen model integrity and inference pipeline.</li>
+        <li><strong>1:02</strong> — The GitHub Pages portfolio presents recorded evidence and project documentation.</li>
+        <li><strong>1:07</strong> — Explore a recorded sports prediction; the public site does not run private models.</li>
+        <li><strong>1:13</strong> — Explore all 25 frozen candidates on the same 4,982 held-out test articles.</li>
+        <li><strong>1:19</strong> — Filter experiments by group, rank by metrics and inspect comparative results.</li>
+        <li><strong>1:28</strong> — Select candidates for head-to-head comparison of validation and test metrics.</li>
+        <li><strong>1:37</strong> — Paired evidence quantifies the difference between the selected models.</li>
+        <li><strong>1:42</strong> — Browse screenshots of the real application, including category-level evaluation.</li>
+        <li><strong>1:47</strong> — The repository documents the workflow and automated dataset-free CI.</li>
+        <li><strong>1:50</strong> — Closing results: 92.53% held-out Macro-F1 for Linear SVM and 90.84% for the scratch NumPy DNN.</li>
+      </ol>
+      <p class="muted small" style="padding-bottom:16px"><a href="media/project-demo.srt" download>Download timed captions (.srt)</a></p>
+    </details>
+  </section>
+  <!-- project-walkthrough:end -->

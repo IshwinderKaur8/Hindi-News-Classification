@@ -1,0 +1,20 @@
+/* Fixed-frame portfolio video; native player, no simulated camera or transformations. */
+.hero-video-link{display:inline-flex;align-items:center;gap:9px;margin-top:14px;font-size:13px;font-weight:650;color:var(--blue-dark)}
+.walkthrough-layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.walkthrough-player{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper);overflow:hidden;min-width:0}
+.walkthrough-player video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:var(--surface)}
+.walkthrough-caption{padding:15px 17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.walkthrough-caption p{color:var(--muted);font-size:12px}
+.walkthrough-caption a{font-size:13px;font-weight:650}
+.walkthrough-chapters h3{font-size:17px;margin:0 0 10px}
+.walkthrough-chapters ol{padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
+.walkthrough-chapters a{display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:10px 7px;color:var(--ink);font-size:13px;line-height:1.4}
+.walkthrough-chapters a:hover,.walkthrough-chapters a[aria-current="true"]{background:var(--blue-light);text-decoration:none;color:var(--blue-dark)}
+.walkthrough-time{color:var(--muted);font-variant-numeric:tabular-nums;min-width:39px;font-weight:600}
+.walkthrough-transcript{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.walkthrough-transcript summary{padding:15px 0;font-size:14px;font-weight:650;cursor:pointer}
+.walkthrough-transcript ol{margin:0 0 18px;padding-inline-start:22px;color:var(--muted);font-size:13px}
+.walkthrough-transcript li+li{margin-top:8px}
+.walkthrough-transcript strong{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:840px){.walkthrough-layout{grid-template-columns:1fr;gap:22px}.walkthrough-chapters ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+@media(max-width:500px){.walkthrough-chapters ol{grid-template-columns:1fr}.walkthrough-caption{padding:12px}.walkthrough-chapters a{min-height:42px}}

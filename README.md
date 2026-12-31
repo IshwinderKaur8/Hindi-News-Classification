@@ -12,6 +12,17 @@ A research-oriented classification pipeline for 11 Hindi news categories, coveri
 
 [Experimental results](benchmarks/README.md) · [Benchmark notebook](notebooks/00_benchmark_overview.ipynb) · [Neural network source](src/dnn.py) · [Optimization algorithms](src/optimizer_algorithms.py) · [Reproduction guide](docs/reproduction.md)
 
+<!-- project-video:start -->
+## Project demonstration
+
+[![Watch the 1 minute 56 second Hindi News Classification project walkthrough](docs/media/project-demo-poster.png)](https://ishwinderkaur8.github.io/Hindi-News-Classification/#walkthrough)
+
+[Watch the video with chapters](https://ishwinderkaur8.github.io/Hindi-News-Classification/#walkthrough) · [Download the captioned MP4](https://ishwinderkaur8.github.io/Hindi-News-Classification/media/project-demo.mp4)
+
+Actual local model inference, word-level explainability, frozen model evaluation and the public benchmark dashboard. The video contains embedded English captions and no audio.
+
+<!-- project-video:end -->
+
 ## Results at a glance
 
 | Retained articles | News categories | Frozen candidate evaluations | Held-out test articles |
