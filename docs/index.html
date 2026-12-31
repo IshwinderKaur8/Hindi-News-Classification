@@ -9,6 +9,7 @@
   <title>Hindi News Classification — Research & Engineering</title>
   <link rel="stylesheet" href="site-assets/site.css">
   <link rel="stylesheet" href="site-assets/walkthrough.css">
+  <link rel="stylesheet" href="site-assets/technical-report.css">
   <script defer src="site-assets/walkthrough.js?v=3"></script>
   <script defer src="site-assets/site-data.js"></script>
   <script defer src="site-assets/site.js"></script>
@@ -43,7 +44,12 @@
         <a class="button primary" href="#demo">Explore recorded inference <span aria-hidden="true">→</span></a>
         <a class="button secondary" href="#results">View results</a>
       </div>
-      <a class="hero-video-link" href="#walkthrough">Watch project walkthrough · 1:56 <span aria-hidden="true">→</span></a>
+      <!-- technical-report-hero:start -->
+      <div class="report-hero-links">
+        <a class="hero-video-link" href="#walkthrough">Watch project walkthrough · 1:56 <span aria-hidden="true">→</span></a>
+        <a class="hero-video-link" href="technical-report.pdf">Read technical report (PDF) <span aria-hidden="true">↗</span></a>
+      </div>
+      <!-- technical-report-hero:end -->
       <p class="hero-note">11 news categories · Validation-selected models · Automated tests</p>
     </div>
     <figure class="hero-figure">
@@ -257,6 +263,14 @@
   </section>
   <section class="section shell final-section" aria-labelledby="inspect-title">
     <div class="section-head"><div><p class="eyebrow">Transparency and reproducibility</p><h2 id="inspect-title">Inspect the engineering.</h2></div><p>Trace the implementation, explore the experiments, and understand what this public release contains.</p></div>
+    <!-- technical-report-card:start -->
+    <a class="resource technical-report-resource" href="technical-report.pdf">
+      <span class="resource-tag">Technical case study · PDF · 8 pages</span>
+      <strong>Read the research and engineering report</strong>
+      <span>Data integrity, feature engineering, scratch neural network, optimizer experiments, all 25 frozen evaluations, reproducibility and limitations.</span>
+      <span class="resource-arrow" aria-hidden="true">↗</span>
+    </a>
+    <!-- technical-report-card:end -->
     <div class="resource-grid">
       <a class="resource" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/tree/main/src"><span class="resource-tag">Source code</span><strong>From preprocessing to predictions</strong><span>Explore the Python modules and NumPy neural network.</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
       <a class="resource" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/tree/main/notebooks"><span class="resource-tag">Notebooks</span><strong>Inspect the experimental workflow</strong><span>Read implementation notebooks and public aggregate results.</span><span class="resource-arrow" aria-hidden="true">↗</span></a>

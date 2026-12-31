@@ -23,6 +23,15 @@ Actual local model inference, word-level explainability, frozen model evaluation
 
 <!-- project-video:end -->
 
+<!-- technical-report:start -->
+## Technical case study
+
+[Read the technical report (PDF, 8 pages)](https://ishwinderkaur8.github.io/Hindi-News-Classification/technical-report.pdf) · [View PDF in repository](docs/technical-report.pdf)
+
+A concise engineering case study covering corpus integrity, feature selection, classical ML, scratch NumPy neural networks, optimization, held-out evaluation and the limitations of the study. Includes the complete comparison of all 25 frozen candidates.
+
+<!-- technical-report:end -->
+
 ## Results at a glance
 
 | Retained articles | News categories | Frozen candidate evaluations | Held-out test articles |
