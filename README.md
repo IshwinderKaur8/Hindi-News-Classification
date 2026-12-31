@@ -23,6 +23,57 @@ A research-oriented classification pipeline for 11 Hindi news categories, coveri
 
 Explore the [complete model comparison](benchmarks/model_comparison.csv), [benchmark analysis](benchmarks/README.md), and [recorded experiment configuration](benchmarks/summary.json).
 
+## Application Preview
+
+An interactive Streamlit application for Hindi news classification,
+model comparison, prediction analysis and reproducible inference.
+
+### Interactive News Classification
+
+Classify Hindi headlines and articles across 11 news categories
+using the validation-selected Linear SVM or scratch NumPy DNN.
+
+![Linear SVM Classification](docs/screenshots/05_linear_svm_example_classification.webp)
+
+### Experimental Evaluation
+
+Explore the recorded performance of 25 frozen model candidates,
+compare evaluation metrics and investigate per-category performance.
+
+![Model Evaluation](docs/screenshots/02_model_evaluation.webp)
+
+### Explainable Predictions
+
+Inspect the DNN's category-wise probability distribution and
+word-level perturbation explanations.
+
+![DNN Prediction Analysis](docs/screenshots/07_dnn_model_example_prediction_analysis.png)
+
+<details>
+<summary><strong>View additional application screenshots</strong></summary>
+
+### Application Overview
+
+![Application Overview](docs/screenshots/01_application_overview.webp)
+
+### Per-Category Evaluation
+
+![Confusion Matrix](docs/screenshots/03_per-category_evaluation.webp)
+
+### DNN Model Classification
+
+![DNN Classification](docs/screenshots/06_dnn_model_example_classification.png)
+
+### Deployment and Reproducibility
+
+![Deployment Details](docs/screenshots/04_deployment_details.webp)
+
+</details>
+
+> Screenshots were captured from the locally deployed application
+> using the verified fitted models and original demonstration inputs.
+> The public repository does not redistribute restricted model artifacts.
+
 ## Engineering and research highlights
 
 | Area | Implementation |
