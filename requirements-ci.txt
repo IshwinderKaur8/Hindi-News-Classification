@@ -1,0 +1,8 @@
+# CI uses the public project dependencies plus the recorded Phase 10
+# application compatibility versions. This is a software-test environment,
+# NOT a lock of the historical benchmark environment.
+-r requirements.txt
+pandas==2.3.3
+streamlit==1.51.0
+# Explicit dependency so the Arrow regression test cannot silently skip.
+pyarrow>=15,<26
