@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="End-to-end Hindi NLP research and engineering: explore recorded model inference, 25 frozen model evaluations, and a NumPy neural network implemented from scratch.">
+  <title>Hindi News Classification — Research & Engineering</title>
+  <link rel="stylesheet" href="site-assets/site.css">
+  <script defer src="site-assets/site-data.js"></script>
+  <script defer src="site-assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="#overview" aria-label="Hindi News Classification home">
+      <span class="brand-mark" lang="hi" aria-hidden="true">ह</span>
+      <span class="brand-name">Hindi News<span>Classification</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#demo">Demo</a>
+      <a href="#results">Results</a>
+      <a href="#methodology">Engineering</a>
+      <a href="#application">Application</a>
+    </nav>
+    <a class="source-link" href="https://github.com/IshwinderKaur8/Hindi-News-Classification">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero shell" id="overview" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <p class="eyebrow"><span class="status-dot"></span> Hindi NLP · Research &amp; engineering</p>
+      <h1 id="hero-title">Hindi news,<br>classified with <em>precision.</em></h1>
+      <p class="hero-lede">An end-to-end text classification system comparing classical machine learning with a neural network implemented from first principles in NumPy.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#demo">Explore recorded inference <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="#results">View results</a>
+      </div>
+      <p class="hero-note">11 news categories · Validation-selected models · Automated tests</p>
+    </div>
+    <figure class="hero-figure">
+      <div class="figure-bar"><span><span class="window-mark" aria-hidden="true"></span> Classification workspace</span><span class="figure-status">Local application</span></div>
+      <button class="image-trigger hero-image" type="button" data-image="05_linear_svm_example_classification" data-caption="Linear SVM classifies the original sports demonstration text. Captured in the locally deployed application.">
+        <img src="screenshots/05_linear_svm_example_classification.webp" data-fallback="screenshots/05_linear_svm_example_classification.png" alt="Actual light-theme Streamlit interface, displaying a Hindi sports article and the Linear SVM sports prediction" width="1917" height="907" fetchpriority="high">
+        <span class="image-enlarge">Enlarge <span aria-hidden="true">↗</span></span>
+      </button>
+      <figcaption class="figure-caption">
+        <span><strong>Working inference interface</strong><br>Actual screen from the local application</span>
+        <a href="#application">View all screens <span aria-hidden="true">→</span></a>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="metrics-band" aria-label="Project scale and results">
+    <div class="shell metric-grid">
+      <div class="metric"><span class="metric-label">Retained articles</span><strong>33,209</strong><span>After data quality checks</span></div>
+      <div class="metric"><span class="metric-label">News categories</span><strong>11</strong><span>Multiclass Hindi classification</span></div>
+      <div class="metric"><span class="metric-label">SVM test Macro-F1</span><strong>92.53<span class="unit">%</span></strong><span>4,982 held-out articles</span></div>
+      <div class="metric"><span class="metric-label">Frozen evaluations</span><strong>25</strong><span>Across model experiment groups</span></div>
+    </div>
+  </section>
+  <section class="section shell" id="demo" aria-labelledby="demo-title">
+    <div class="section-head">
+      <div><p class="eyebrow">Interactive demonstration</p><h2 id="demo-title">Explore actual model predictions</h2></div>
+      <p>Switch between two recorded local inference examples. See how the models express their predictions and how their scores differ.</p>
+    </div>
+    <div class="demo-workspace">
+      <div class="workspace-top"><div><span class="status-dot amber"></span><strong>Recorded inference</strong></div><span class="subtle-label">No live model execution</span></div>
+      <div class="demo-layout">
+        <div class="demo-input">
+          <p class="field-label" id="example-label">Select an example</p>
+          <div class="segmented" role="group" aria-labelledby="example-label">
+            <button type="button" class="example-button active" data-example="svm" aria-pressed="true">Linear SVM <span>Sports</span></button>
+            <button type="button" class="example-button" data-example="dnn" aria-pressed="false">Scratch DNN <span>Education</span></button>
+          </div>
+          <div class="sample-header"><p class="field-label">Hindi article</p><span id="sample-meta">27 normalized words</span></div>
+          <div class="article-text" id="sample-text" lang="hi">भारतीय क्रिकेट टीम ने शानदार बल्लेबाजी और गेंदबाजी के प्रदर्शन से अंतरराष्ट्रीय मुकाबले में जीत दर्ज की। टीम के कप्तान ने खिलाड़ियों की मेहनत की सराहना की।</div>
+          <div class="article-footer"><span>Original demonstration text, not a corpus record.</span><button class="text-button" type="button" id="copy-example">Copy text <span aria-hidden="true">↗</span></button></div>
+        </div>
+        <div class="demo-output" aria-live="polite">
+          <div class="output-heading"><h3>Prediction result</h3><span class="muted" id="model-kind">Linear SVM</span></div>
+          <div class="prediction-chip"><span class="result-indicator" aria-hidden="true">✓</span><div><span>Predicted category</span><strong id="prediction-title">खेल · Sports</strong></div></div>
+          <div class="output-stats">
+            <div><span id="score-label">Decision margin</span><strong id="prediction-score">0.424</strong></div>
+            <div><span>Recorded inference time</span><strong id="prediction-time">4.8 <small>ms</small></strong></div>
+          </div>
+          <p class="score-note" id="score-note">Signed SVM decision margin, not a probability. Timing is from the captured local run, not a standardized latency benchmark.</p>
+          <div id="explanation-panel" hidden>
+            <h4>Word-level explanation</h4><p class="muted small">Observed score decrease after removing each word in this example.</p>
+            <div class="token-table"><div><span lang="hi">घोषणा</span><span>0.03663</span></div><div><span lang="hi">पाठ्यक्रम</span><span>0.03615</span></div><div><span lang="hi">विश्वविद्यालय</span><span>0.03218</span></div><div><span lang="hi">कंप्यूटर</span><span>0.01523</span></div></div>
+          </div>
+          <button class="button secondary evidence-button" type="button" id="demo-evidence" data-image="05_linear_svm_example_classification" data-caption="Actual recorded Linear SVM sports prediction.">View original result screenshot <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="demo-disclosure"><strong>Demonstration scope.</strong> This public site replays fixed, captured examples. It does not accept new articles or execute the restricted fitted models in the browser. Topic classification does not verify whether an article is true.</div>
+    </div>
+  </section>
+  <section class="section shaded" id="results" aria-labelledby="results-title">
+    <div class="shell">
+      <div class="section-head"><div><p class="eyebrow">Experimental evidence</p><h2 id="results-title">Strong baselines matter.</h2></div><p>Validation-selected models evaluated on the same frozen held-out set of 4,982 articles. All metrics below come from the recorded Phase 9 evaluation.</p></div>
+      <div class="benchmark-layout">
+        <div class="comparison-panel">
+          <div class="comparison-header"><div><h3>Primary model comparison</h3><p class="muted small">Metric scale: 0–100%</p></div>
+            <div class="metric-switch" role="group" aria-label="Comparison metric">
+              <button type="button" data-metric="testMacroF1" aria-pressed="true" class="active">Test F1</button>
+              <button type="button" data-metric="testAccuracy" aria-pressed="false">Accuracy</button>
+              <button type="button" data-metric="validationMacroF1" aria-pressed="false">Val. F1</button>
+            </div>
+          </div>
+          <div class="chart" id="comparison-chart" aria-live="polite">
+            <div class="chart-row"><div class="chart-label"><span>Linear SVM <small>30,000 sparse features</small></span><strong id="svm-value">92.53%</strong></div><div class="bar-track"><div class="chart-bar blue" id="svm-bar" style="width:92.53%"></div></div></div>
+            <div class="chart-row"><div class="chart-label"><span>Scratch NumPy DNN <small>256 dense features</small></span><strong id="dnn-value">90.84%</strong></div><div class="bar-track"><div class="chart-bar green" id="dnn-bar" style="width:90.84%"></div></div></div>
+            <div class="chart-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+          <p class="chart-context" id="chart-context"><strong>+1.70 percentage points</strong> in test Macro-F1 for Linear SVM.</p>
+        </div>
+        <aside class="finding">
+          <span class="eyebrow">Research finding</span>
+          <h3>More complexity did not win this comparison.</h3>
+          <p>On this split, sparse word unigram–bigram TF-IDF paired with a Linear SVM outperformed the tuned dense DNN on Macro-F1. Representation quality and fair baselines are critical.</p>
+          <p class="fine-note">The test set was not used for selecting the deployment model; it provides descriptive held-out evidence.</p>
+          <a class="inline-link" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/tree/main/benchmarks">Inspect all 25 frozen candidates <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Recorded primary-model metrics</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Validation Macro-F1</th><th scope="col">Test accuracy</th><th scope="col">Test Macro-F1</th><th scope="col">Macro ROC-AUC</th></tr></thead>
+          <tbody><tr><th scope="row">Linear SVM <span class="table-note">Selected deployment</span></th><td>93.04%</td><td>92.41%</td><td><strong>92.53%</strong></td><td>0.9937</td></tr>
+          <tr><th scope="row">Scratch NumPy DNN</th><td>91.62%</td><td>90.83%</td><td>90.84%</td><td>0.9944</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section shell" id="methodology" aria-labelledby="methodology-title">
+    <div class="section-head"><div><p class="eyebrow">Engineering architecture</p><h2 id="methodology-title">From corpus to classifier.</h2></div><p>Controlled experiments from source validation through feature extraction, model development, independent evaluation, and an integrity-checked inference interface.</p></div>
+    <div class="pipeline" aria-label="Five-stage experimental pipeline">
+      <div class="pipeline-stage"><span class="stage-index">01</span><h3>Data quality</h3><p>Source validation, annotation review and duplicate detection.</p></div>
+      <div class="pipeline-stage"><span class="stage-index">02</span><h3>Preprocessing</h3><p>Unicode NFC, Hindi-aware tokenization, cleaning and split checks.</p></div>
+      <div class="pipeline-stage"><span class="stage-index">03</span><h3>Representation</h3><p>Train-only BoW, TF-IDF, chi-square and Truncated SVD.</p></div>
+      <div class="pipeline-stage"><span class="stage-index">04</span><h3>Model selection</h3><p>Six classifiers, scratch DNN, optimizer and regularization runs.</p></div>
+      <div class="pipeline-stage"><span class="stage-index">05</span><h3>Evaluation</h3><p>Frozen held-out metrics, confusion matrices and inference checks.</p></div>
+    </div>
+    <div class="engineering-grid">
+      <article class="network-panel">
+        <p class="eyebrow">Scratch implementation</p><h3>Neural network architecture</h3>
+        <p>Manual forward and backward propagation, stable softmax, cross-entropy and numerical gradient checks in NumPy.</p>
+        <div class="network-diagram" aria-label="256 SVD input features connected to 64 sigmoid hidden units connected to 11 softmax outputs">
+          <div class="layer"><span class="layer-title">Input</span><strong>256</strong><span>SVD features</span></div><span class="connector" aria-hidden="true">→</span>
+          <div class="layer hidden-layer"><span class="layer-title">Dense</span><strong>64</strong><span>Sigmoid units</span></div><span class="connector" aria-hidden="true">→</span>
+          <div class="layer"><span class="layer-title">Output</span><strong>11</strong><span>Softmax classes</span></div>
+        </div>
+        <div class="network-meta"><div><span>Trainable parameters</span><strong>17,163</strong></div><div><span>Optimizer</span><strong>Adam</strong></div><div><span>Learning rate / L2</span><strong>10⁻⁴ / 10⁻⁴</strong></div></div>
+        <a class="inline-link" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/blob/main/src/dnn.py">Read the NumPy implementation <span aria-hidden="true">↗</span></a>
+      </article>
+      <aside class="split-panel">
+        <p class="eyebrow">Evaluation discipline</p><h3>Leakage-aware data partitions</h3>
+        <p>Near-duplicate review removed four records from the initial clean partitions. The final split retained all eleven classes.</p>
+        <div class="split-bar" aria-hidden="true"><span class="train-segment"></span><span class="val-segment"></span><span class="test-segment"></span></div>
+        <dl class="split-legend"><div><dt><i class="swatch train"></i> Training</dt><dd>23,245</dd></div><div><dt><i class="swatch val"></i> Validation</dt><dd>4,982</dd></div><div><dt><i class="swatch test"></i> Held-out test</dt><dd>4,982</dd></div></dl>
+        <p class="fine-note">Learned transforms fit on training data; validation guides selection, test data measures the frozen candidates.</p>
+        <a class="inline-link" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/blob/main/docs/reproduction.md">Reproduction guide <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+  <section class="section shaded" id="application" aria-labelledby="application-title">
+    <div class="shell">
+      <div class="section-head"><div><p class="eyebrow">Product experience</p><h2 id="application-title">Inside the application.</h2></div><p>Explore actual screenshots from the local Streamlit workspace: classification, model comparison, per-category analysis, and deployment verification.</p></div>
+      <div class="gallery">
+        <div class="gallery-sidebar" role="group" aria-label="Application screens">
+          <button type="button" class="gallery-button active" aria-pressed="true" data-screen="0"><strong>Application overview</strong><span>Classification workspace</span></button>
+          <button type="button" class="gallery-button" aria-pressed="false" data-screen="1"><strong>Model evaluation</strong><span>Frozen test comparison</span></button>
+          <button type="button" class="gallery-button" aria-pressed="false" data-screen="2"><strong>Per-category evaluation</strong><span>Confusion matrix</span></button>
+          <button type="button" class="gallery-button" aria-pressed="false" data-screen="3"><strong>Deployment details</strong><span>Model integrity</span></button>
+          <button type="button" class="gallery-button" aria-pressed="false" data-screen="4"><strong>Linear SVM inference</strong><span>Sports example</span></button>
+          <button type="button" class="gallery-button" aria-pressed="false" data-screen="5"><strong>DNN inference</strong><span>Education example</span></button>
+          <button type="button" class="gallery-button" aria-pressed="false" data-screen="6"><strong>Prediction analysis</strong><span>Probabilities &amp; explanation</span></button>
+        </div>
+        <figure class="gallery-figure">
+          <div class="figure-bar"><strong id="gallery-title">Application overview</strong><button type="button" class="text-button" id="gallery-enlarge" data-image="01_application_overview" data-caption="Application overview: the classification form and initial prediction panel.">Enlarge <span aria-hidden="true">↗</span></button></div>
+          <button class="image-trigger gallery-image" type="button" id="gallery-image-button" data-image="01_application_overview" data-caption="Application overview: the classification form and initial prediction panel.">
+            <img id="gallery-image" src="screenshots/01_application_overview.webp" data-fallback="screenshots/01_application_overview.png" alt="Classification form and initial prediction panel in the local Streamlit application" width="1917" height="907" loading="lazy">
+          </button>
+          <figcaption id="gallery-caption" aria-live="polite">Classification form, model selection, comparison controls, and prediction panel.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="section shell final-section" aria-labelledby="inspect-title">
+    <div class="section-head"><div><p class="eyebrow">Transparency and reproducibility</p><h2 id="inspect-title">Inspect the engineering.</h2></div><p>Trace the implementation, explore the experiments, and understand what this public release contains.</p></div>
+    <div class="resource-grid">
+      <a class="resource" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/tree/main/src"><span class="resource-tag">Source code</span><strong>From preprocessing to predictions</strong><span>Explore the Python modules and NumPy neural network.</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+      <a class="resource" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/tree/main/notebooks"><span class="resource-tag">Notebooks</span><strong>Inspect the experimental workflow</strong><span>Read implementation notebooks and public aggregate results.</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+      <a class="resource" href="https://github.com/IshwinderKaur8/Hindi-News-Classification/actions/workflows/ci.yml"><span class="resource-tag">Continuous integration</span><strong>Review automated verification</strong><span>Dataset-free regression and application test runs.</span><span class="resource-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <details class="limitations">
+      <summary>Dataset attribution, public release and research limitations <span aria-hidden="true">+</span></summary>
+      <div>
+        <p><strong>Dataset:</strong> L3Cube-IndicNews Hindi LDC. See the <a href="https://github.com/l3cube-pune/indic-nlp">dataset repository</a> and <a href="https://aclanthology.org/2023.icon-1.37/">research paper</a>. The project used a newly stratified split rather than the published benchmark partitions.</p>
+        <p><strong>Annotation:</strong> A single reviewer manually verified 330 source-labeled articles; no independent second annotator or inter-annotator agreement is claimed.</p>
+        <p><strong>Public scope:</strong> Only implementation code, aggregate results and original demonstration inputs/recorded outputs are showcased. Original corpus, manual annotation records and fitted model artifacts are not redistributed by this site. Academic-use permission does not establish public redistribution rights.</p>
+        <p><strong>Limitations:</strong> These results are specific to the recorded split and configurations. Publisher-disjoint and time-disjoint generalization are not established. Model scores are not necessarily calibrated confidence.</p>
+      </div>
+    </details>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand"><span class="brand-mark" lang="hi" aria-hidden="true">ह</span><div><strong>Hindi News Classification</strong><span>Research &amp; engineering portfolio</span></div></div><span>Python · NumPy · scikit-learn · Streamlit</span><a href="https://github.com/IshwinderKaur8/Hindi-News-Classification">View repository ↗</a></div></footer>
+<dialog class="image-dialog" id="image-dialog" aria-labelledby="image-dialog-title">
+  <div class="dialog-header"><h2 id="image-dialog-title">Application screenshot</h2><button class="dialog-close" type="button" aria-label="Close screenshot">×</button></div>
+  <div class="dialog-body"><img id="dialog-image" alt="Enlarged application screenshot"></div>
+  <div class="dialog-footer"><p id="dialog-caption"></p><a id="dialog-open" class="inline-link" href="#" target="_blank" rel="noopener noreferrer">Open full-resolution image ↗</a></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="noscript-note">JavaScript is disabled. The recorded metrics and initial example remain readable; screenshot navigation and metric switching require JavaScript.</p></noscript>
+</body>
+</html>
